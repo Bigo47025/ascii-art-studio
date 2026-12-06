@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII Art Studio</title>
+  <meta name="description" content="Turn a photo or your webcam into ASCII and emoji art. Pick a character set, set the width, then copy or download as text or PNG.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="prompt">$ ascii-art-studio <span class="cursor">_</span></p>
+      <h1>ASCII Art Studio</h1>
+      <p class="lede">Photo or webcam in, text art out. Pick a character set or emoji palette, then copy it or save it as a PNG. Nothing leaves your browser.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="panel">
+      <h2>Source</h2>
+      <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><span><strong>Choose a photo</strong> or drop one here</span></label>
+      <div class="samples" id="samples">
+        <button type="button" data-src="samples/sample_alien.png">Cowboy alien</button>
+        <button type="button" data-src="samples/sample_planet.png">Ringed planet</button>
+        <button type="button" data-src="samples/sample_mesa.png">Desert sunset</button>
+      </div>
+      <div class="buttons">
+        <button type="button" id="camBtn">Start webcam</button>
+        <button type="button" id="freezeBtn" hidden>Freeze frame</button>
+      </div>
+      <p class="hint" id="camMsg"></p>
+
+      <h2>Characters</h2>
+      <label class="row"><span>Character set</span><select id="set"></select></label>
+      <label class="row" id="customRow" hidden><span>Your characters (empty to dense)</span><input type="text" id="custom" value=" .:oO@" maxlength="40"></label>
+      <label class="row"><span>Width <b id="colsOut">100</b> characters</span><input type="range" id="cols" min="20" max="200" value="100"></label>
+
+      <h2>Tone</h2>
+      <label class="row"><span>Brightness <b id="briOut">0</b></span><input type="range" id="bri" min="-50" max="50" value="0"></label>
+      <label class="row"><span>Contrast <b id="conOut">120</b>%</span><input type="range" id="con" min="50" max="250" value="120"></label>
+      <label class="check"><input type="checkbox" id="invert"> Invert</label>
+
+      <h2>Look</h2>
+      <label class="row"><span>Theme</span>
+        <select id="theme">
+          <option value="green">Green terminal</option>
+          <option value="amber">Amber terminal</option>
+          <option value="white">White on black</option>
+          <option value="paper">Black on white</option>
+        </select></label>
+      <label class="check"><input type="checkbox" id="color"> Color each character from the photo</label>
+    </aside>
+
+    <section class="stage" id="stage">
+      <div class="toolbar">
+        <button type="button" id="copyBtn" class="primary">Copy text</button>
+        <button type="button" id="txtBtn">Download .txt</button>
+        <button type="button" id="pngBtn">Download PNG</button>
+        <span id="toast" class="toast" role="status"></span>
+      </div>
+      <div class="screen" id="screen"><pre id="out" aria-label="ASCII art output"></pre></div>
+      <p class="empty" id="empty">Choose a photo, a sample, or start your webcam.</p>
+      <video id="video" playsinline muted hidden></video>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Samples are original drawings. Webcam frames are processed on your device and are never uploaded. <a href="https://github.com/Bigo47025/ascii-art-studio">Source code</a> · MIT license.</p>
+  </footer>
+
+  <script src="ascii.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
